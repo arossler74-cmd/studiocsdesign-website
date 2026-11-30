@@ -421,15 +421,18 @@
       stage.classList.add('is-pinned');
       let wasOpen = null;
       const hintEl = $('#reelHint'), portraitPhone = window.matchMedia('(max-width: 719px) and (orientation: portrait)');
-      let hinted = false;
-      try { hinted = sessionStorage.getItem('cs-turn-hint') === '1'; } catch (_) {}
-      const hideHint = () => hintEl.classList.remove('is-show');
-      function hint() {
-        if (hinted || !hintEl || !portraitPhone.matches) return;
-        hinted = true; try { sessionStorage.setItem('cs-turn-hint', '1'); } catch (_) {}
-        hintEl.classList.add('is-show'); setTimeout(hideHint, 5200);
+      /* the "turn your phone" suggestion: every time the carousel opens in portrait, the full
+         line shows, then after a few seconds it settles into a small icon that stays */
+      let hintOn = false, hintTimer = 0;
+      function hint(on) {
+        if (!hintEl || on === hintOn) return;
+        hintOn = on; clearTimeout(hintTimer);
+        if (on && portraitPhone.matches) {
+          hintEl.classList.remove('is-compact'); hintEl.classList.add('is-show');
+          hintTimer = setTimeout(() => hintEl.classList.add('is-compact'), 4500);
+        } else hintEl.classList.remove('is-show', 'is-compact');
       }
-      if (hintEl) { hintEl.addEventListener('click', hideHint); window.addEventListener('orientationchange', hideHint); }
+      if (hintEl) hintEl.addEventListener('click', () => { clearTimeout(hintTimer); hintEl.classList.toggle('is-compact'); });
       scenes.push({ el: stage, raw: true, run(_, y, vh, top) {
         const s0 = top - vh * 0.75, s1 = top + vh * 0.6;          // from 3/4 up the screen to well into the pin
         const e = smooth(clamp((y - s0) / (s1 - s0), 0, 1)), k = 1 - e;
@@ -440,10 +443,11 @@
         reelUi.style.opacity = u.toFixed(3);
         reelUi.style.transform = 'translate3d(0,' + ((1 - u) * 18).toFixed(1) + 'px,0)';
         reelUi.style.pointerEvents = u > 0.5 ? '' : 'none';
+        if (e > 0.88) hint(true); else if (e < 0.5) hint(false);
         const open = e > 0.97;
         if (open !== wasOpen) {
           wasOpen = open;
-          if (open) { delete reelEl.dataset.closed; window.__reelSchedule && window.__reelSchedule(true); hint(); }
+          if (open) { delete reelEl.dataset.closed; window.__reelSchedule && window.__reelSchedule(true); }
           else reelEl.dataset.closed = '1';
         }
       } });
