@@ -134,7 +134,7 @@
      Each slide is a layer. A transition T fades a candidate layer in over a base layer while both
      drift a little in the direction of travel. Progress p is driven by a spring (autoplay, buttons)
      or 1:1 by the finger (drag) — the same value either way, so either can take over mid-flight. */
-  /* One entry per photo, in order (assets/img/slides/01...07). title is the room's name, shown small over the photo; text is an
+  /* One entry per photo, in order (assets/img/slides/01...08). title is the room's name, shown small over the photo; text is an
      optional line under it ('' hides it). alt describes the photo for screen readers. */
   const SLIDES = [
     { alt: 'Family room with oak joinery and a low sculptural sofa', title: 'Family Room', text: '' },
@@ -143,7 +143,8 @@
     { alt: 'Covered terrace beside the pool', title: 'Terrace', text: '' },
     { alt: 'Banquette dining nook opening onto the garden', title: 'Breakfast', text: '' },
     { alt: 'Bedroom with grasscloth wall and walnut console', title: 'Primary Bedroom', text: '' },
-    { alt: 'Open dining and living room under sculptural brass chandeliers', title: 'Dining & Living Room', text: '' }
+    { alt: 'Open dining and living room under sculptural brass chandeliers', title: 'Dining & Living Room', text: '' },
+    { alt: 'Dining table and marble kitchen island under brass chandeliers, a pool and mountains beyond', title: 'Dining Room & Kitchen', text: '' }
   ];
   const N = SLIDES.length, SECS = 5;
   const reel = $('#reel'), slidesEl = $('#reelSlides'), fillEl = $('#reelFill');
