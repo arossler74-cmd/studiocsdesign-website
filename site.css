@@ -106,6 +106,8 @@ h1, h2, p, figure { margin: 0; }
   background: linear-gradient(rgba(255, 252, 246, .2), rgba(255, 252, 246, .2)), var(--bg) url(assets/img/bg-plaster-1280.webp) center / cover no-repeat;
   opacity: 0; transition: opacity .25s ease;
 }
+.menu[hidden] { display: none; }
+.menu:not(.is-open) { pointer-events: none; }
 .menu.is-open { opacity: 1; transition: opacity .4s ease; }
 .menu-nav { display: flex; flex-direction: column; gap: 6px; }
 .menu-nav a {
@@ -190,6 +192,7 @@ html.menu-open, html.menu-open body { overflow: hidden; }
 
 /* ─── Reel (selected interiors) ─── */
 .reel { position: relative; height: clamp(460px, 92vh, 1000px); overflow: hidden; background: var(--text); touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; }
+.reel { cursor: pointer; }
 .reel.is-dragging { cursor: grabbing; }
 .reel-slides { position: absolute; inset: 0; }
 .slide { position: absolute; inset: 0 -5%; opacity: 0; background: #2a2724 center / cover no-repeat; will-change: opacity, transform; }

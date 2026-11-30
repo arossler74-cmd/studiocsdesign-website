@@ -305,6 +305,7 @@
     if (!drag || e.pointerId !== drag.id) return;
     const d = drag; drag = null;
     reel.classList.remove('is-dragging');
+    if (d.active) draggedAt = e.timeStamp;
     if (!d.active || !T) { schedule(); return; }
     const h = d.hist, a = h[0], b = h[h.length - 1];
     let v = b[0] > a[0] ? (b[1] - a[1]) / ((b[0] - a[0]) / 1000) : 0;
@@ -316,6 +317,12 @@
   }
   reel.addEventListener('pointerup', endDrag);
   reel.addEventListener('pointercancel', endDrag);
+  /* a click (or tap) on the photo moves on to the next one; a drag that just ended does not count */
+  let draggedAt = -1e9;
+  reel.addEventListener('click', e => {
+    if (e.target.closest('.reel-btns, .reel-hint, a, button') || e.timeStamp - draggedAt < 400) return;
+    $('#reelNext').click();
+  });
   reel.addEventListener('keydown', e => {
     if (e.key === 'ArrowRight') $('#reelNext').click();
     if (e.key === 'ArrowLeft') $('#reelPrev').click();
