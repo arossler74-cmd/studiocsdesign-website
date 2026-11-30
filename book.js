@@ -88,7 +88,7 @@
   function done(viaEmailApp) {
     const first = val('first_name');
     $('#doneName').textContent = first ? ', ' + first : '';
-    if (viaEmailApp) $('#doneText').textContent = 'Your email app should now be open with your request written out. Press send there, and Cybelle will be in touch within two business days.';
+    if (viaEmailApp) $('#doneText').textContent = 'Your email app should now be open with your request written out. Press send there, and Cybelle will be in touch soon.';
     form.hidden = true;
     const d = $('#done'); d.hidden = false; d.focus({ preventScroll: true });
     const top = $('.book-card').getBoundingClientRect().top + scrollY - 110;
