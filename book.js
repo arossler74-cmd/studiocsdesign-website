@@ -15,7 +15,7 @@
   'use strict';
 
   const WEB3FORMS_KEY = '89ac7c63-513a-47c1-8a86-6acfc68cd24d';
-  const MAPS_KEY = '';
+  const MAPS_KEY = 'AIzaSyDOir1uLTR2PYqPQTP-gYndNO2bU7DZkUM';
   const STUDIO_EMAIL = 'contact@studiocsdesign.com';
 
   const $ = (s, r = document) => r.querySelector(s);
